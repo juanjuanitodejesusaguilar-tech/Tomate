@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Ti ❤️</title>
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial,sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      overflow-y:auto;
+      overflow-x:hidden;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#ff9eb5,#ffe0ea);
+      position:relative;
+      color:white;
+      padding:20px;
+    }
+
+    .intro{
+      position:absolute;
+      inset:0;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#fff1f5,#ffd6e7);
+      z-index:5;
+      animation:fadeOut 1s ease 3.8s forwards;
+      text-align:center;
+    }
+
+    .intro h1{
+      font-size:44px;
+      letter-spacing:2px;
+      color:#ff4d7d;
+      animation:bounce 1.2s infinite, shake 2.5s infinite;
+    }
+
+    .intro p{
+      margin-top:10px;
+      font-size:20px;
+      color:#ff6f91;
+      opacity:0;
+      animation:showText 1s ease 0.5s forwards;
+    }
+
+    @keyframes bounce{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-10px)}
+    }
+
+    @keyframes shake{
+      0%,100%{transform:rotate(0deg)}
+      25%{transform:rotate(1deg)}
+      50%{transform:rotate(-1deg)}
+      75%{transform:rotate(1deg)}
+    }
+
+    @keyframes showText{to{opacity:1}}
+
+    @keyframes fadeOut{
+      to{opacity:0;visibility:hidden}
+    }
+
+    .start{
+      text-align:center;
+      z-index:2;
+    }
+
+    .heart-btn{
+      font-size:110px;
+      cursor:pointer;
+      animation:pulse 1.4s infinite, shake 3s infinite;
+      user-select:none;
+    }
+
+    @keyframes pulse{
+      0%{transform:scale(1)}
+      50%{transform:scale(1.15)}
+      100%{transform:scale(1)}
+    }
+
+    .card{
+      display:none;
+      width:100%;
+      max-width:750px;
+      padding:25px;
+      border-radius:20px;
+      background:rgba(255,255,255,0.15);
+      backdrop-filter:blur(12px);
+      box-shadow:0 10px 30px rgba(0,0,0,0.25);
+      z-index:2;
+      text-align:left;
+      margin:20px 0;
+    }
+
+    .card h1{
+      margin-bottom:15px;
+      font-size:26px;
+    }
+
+    .card p{
+      font-size:16px;
+      line-height:1.8;
+      white-space:pre-line;
+    }
+
+    .cursor{
+      display:inline-block;
+      width:10px;
+      background:white;
+      animation:blink 0.8s infinite;
+    }
+
+    @keyframes blink{50%{opacity:0}}
+
+    .float-heart{
+      position:absolute;
+      font-size:18px;
+      animation:floatUp 6s linear infinite;
+      opacity:0.8;
+    }
+
+    @keyframes floatUp{
+      from{transform:translateY(100vh);opacity:1;}
+      to{transform:translateY(-10vh);opacity:0;}
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="intro" id="intro">
+  <h1>Para mi Tomatito ❤️</h1>
+  <p>Tupi y Yopi por siempre</p>
+</div>
+
+<div class="start" id="start">
+  <div class="heart-btn" onclick="start()">❤️</div>
+  <p>Haz clic en el corazón</p>
+</div>
+
+<div class="card" id="card">
+  <h1>Para Ti ❤️</h1>
+  <p id="text"></p><span class="cursor"></span>
+</div>
+
+<audio id="music" src="cancion.mp3" loop></audio>
+
+<script>
+const message = `Quiero y voy a cambiar por ti mi tomatito lindo de verdad no porque suene bonito sino porque me importas
+
+Desde que llegaste a mi vida todo se siente más bonito más tranquilo más mío contigo
+
+Gracias por seguir ahí conmigo incluso cuando no soy fácil o cuando me pongo tonto sé que a veces te hago renegar pero igual estás
+
+Prometo aprovechar al maximo esta oportunidad que me estas dando y prometo estar contigo en las buenas y en las malas
+
+Tupi y yopi tenemos algo muy bonito y no quiero que se pierda
+
+Me importas demasiado y no quiero que termine lo nuestro porque te quiero para toda la vida y quiero que estemos juntos hasta que tengamos canitas
+
+TE AMO 3 MILLONES
+
+Gracias por ser mi Eileen y quedarte con este Rigby de sangre sucia
+
+Gracias por ser mi soporte cuando el mundo se me derrumba, gracias por todo, mi princesita hermosa`;
+
+let i = 0;
+
+function typeWriter(){
+  if(i < message.length){
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeWriter, 18);
+  }
+}
+
+function hearts(){
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="float-heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },280);
+}
+
+function start(){
+  document.getElementById("start").style.display="none";
+  document.getElementById("card").style.display="block";
+
+  const music=document.getElementById("music");
+  music.volume=0;
+  music.play();
+
+  let v=0;
+  let fade=setInterval(()=>{
+    if(v<1){v+=0.05;music.volume=v;} else clearInterval(fade);
+  },140);
+
+  typeWriter();
+  hearts();
+}
+</script>
+
+</body>
+</html>
